@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Simple LMS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- AUTH SECTION -->
+  <section id="auth-section" class="auth-section">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button id="login-tab" class="auth-tab active">Login</button>
+        <button id="register-tab" class="auth-tab">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="auth-form">
+        <h2>Login</h2>
+        <label>Email
+          <input type="email" id="login-email" required />
+        </label>
+        <label>Password
+          <input type="password" id="login-password" required />
+        </label>
+        <p id="login-error" class="error-text"></p>
+        <button type="submit" class="primary-btn">Login</button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="register-form" class="auth-form hidden">
+        <h2>Register</h2>
+        <label>Full name
+          <input type="text" id="reg-name" required />
+        </label>
+        <label>Email
+          <input type="email" id="reg-email" required />
+        </label>
+        <label>Password
+          <input type="password" id="reg-password" required />
+        </label>
+        <p id="register-error" class="error-text"></p>
+        <button type="submit" class="primary-btn">Create account</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SECTION -->
+  <section id="dashboard-section" class="dashboard-section hidden">
+    <header class="top-bar">
+      <h1>My LMS Dashboard</h1>
+      <div class="top-bar-right">
+        <span id="user-label">Hi, Student</span>
+        <button id="logout-btn" class="secondary-btn">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="card">
+        <h2>Active Courses</h2>
+        <ul id="course-list" class="course-list">
+          <!-- filled by JS -->
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Session Info</h2>
+        <p>Focus time: <span id="timer">00:00</span></p>
+        <p>XP earned: <span id="xp">0</span></p>
+      </section>
+    </main>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Course - Data Structures | UniLMS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .course-layout {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .tab-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 8px 8px 0 0;
+    }
+    .tab.active {
+      background: #ffffff;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-bottom-color: #ffffff;
+    }
+    .tab-section {
+      display: none;
+    }
+    .tab-section.active {
+      display: block;
+    }
+    .module {
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      margin-bottom: 8px;
+    }
+    .sidebar-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .upload-btn {
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      cursor: pointer;
+    }
+    @media (max-width: 950px) {
+      .course-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo"><span>L</span> UniLMS</div>
+    <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+    <a href="courses.html" class="nav-link active">📚 My Courses</a>
+    <a href="assignments.html" class="nav-link">📝 Assignments</a>
+    <a href="grades.html" class="nav-link">📊 Grades</a>
+    <a href="login.html" class="nav-link">🚪 Logout</a>
+  </aside>
+
+  <!-- MAIN -->
+  <div>
+    <header class="topbar">
+      <h1>Data Structures</h1>
+      <p>CSE201 · Faculty: Dr. Rao</p>
+    </header>
+
+    <main class="main">
+      <div class="course-layout">
+
+        <!-- LEFT -->
+        <section>
+          <div class="tab-row">
+            <div class="tab active">Overview</div>
+            <div class="tab">Materials</div>
+            <div class="tab">Assignments</div>
+            <div class="tab">Quizzes</div>
+            <div class="tab">Discussion</div>
+          </div>
+
+          <!-- OVERVIEW -->
+          <div class="tab-section active">
+            <div class="card">
+              <h2 class="card-title">Course Overview</h2>
+              <p>Learn arrays, linked lists, stacks, queues, trees and graphs.</p>
+              <div class="module">Week 1: Introduction & Complexity</div>
+              <div class="module">Week 2: Arrays & Linked Lists</div>
+              <div class="module">Week 3: Stacks & Queues</div>
+            </div>
+          </div>
+
+          <!-- MATERIALS -->
+          <div class="tab-section">
+            <div class="card">
+              <h2 class="card-title">Materials</h2>
+              <table class="table">
+                <tr>
+                  <td>PPT</td>
+                  <td>Session 15 PPT</td>
+                  <td><a href="Session 15 PPT.pdf">View</a></td>
+                </tr>
+                <tr>
+                  <td>PDF</td>
+                  <td>Home Assignment</td>
+                  <td><a href="CO4 Home Assignment (1).pdf">Download</a></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- ASSIGNMENTS -->
+          <div class="tab-section">
+            <div class="card">
+              <h2 class="card-title">Assignments</h2>
+              <form>
+                <input type="file" />
+                <button class="upload-btn">Upload</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- QUIZZES -->
+          <div class="tab-section">
+            <div class="card">
+              <h2 class="card-title">Quizzes</h2>
+              <p>Quiz 1: Week 1–3</p>
+            </div>
+          </div>
+
+          <!-- DISCUSSION -->
+          <div class="tab-section">
+            <div class="card">
+              <h2 class="card-title">Discussion</h2>
+              <textarea rows="3" placeholder="Ask a question..."></textarea>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- RIGHT -->
+        <aside>
+          <div class="sidebar-card">
+            <strong>Next Class</strong>
+            <p>Today · 2:00 PM</p>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+  const tabs = document.querySelectorAll(".tab");
+  const sections = document.querySelectorAll(".tab-section");
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.remove("active"));
+      sections.forEach(s => s.classList.remove("active"));
+
+      tab.classList.add("active");
+      sections[index].classList.add("active");
+    });
+  });
+</script>
+
+</body>
+</html>
